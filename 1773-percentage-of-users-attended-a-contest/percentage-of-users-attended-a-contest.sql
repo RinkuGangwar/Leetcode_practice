@@ -1,0 +1,2 @@
+-- Write your PostgreSQL query statement below
+select distinct rt.contest_id, round((count( rt.contest_id)::numeric/(select count(*) from Users))*100, 2) as percentage from Register rt left join Users us on rt.user_id = us.user_id group by rt.contest_id order by percentage desc, rt.contest_id asc; 
