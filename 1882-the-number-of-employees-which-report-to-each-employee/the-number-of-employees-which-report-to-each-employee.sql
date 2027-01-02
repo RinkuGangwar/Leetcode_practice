@@ -1,0 +1,2 @@
+-- Write your PostgreSQL query statement below
+select emp.employee_id, emp.name , count(mng.reports_to) as reports_count , round(avg(mng.age)) as average_age from Employees emp inner join Employees as mng on emp.employee_id = mng.reports_to  group by emp.employee_id, emp.name order by emp.employee_id;
